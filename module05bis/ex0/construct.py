@@ -25,7 +25,6 @@ def construct() -> None:
     else:
         print("You are working in the open")
     print()
-    path = os.getcwd()
     print(f"Current Python: {sys.executable}")
     print("Virtual Environment:", in_or_out())
     if in_matrix():

@@ -1,0 +1,14 @@
+[tool.poetry]
+name= "reagents-demo"
+version = "0.1.0"
+description = "Loads external reagents and reports their versions"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pandas = ">=2.0"
+numpy = ">=1.25"
+
+[build.system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
