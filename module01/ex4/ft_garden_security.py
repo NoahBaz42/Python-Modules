@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ============= Class Plant and method show =====================
+# ============= Class Plant and methods =======================
 
 class Plant:
     def __init__(self, name: str, height: float, age: int):

@@ -14,6 +14,7 @@ def load_reagent(name: str) -> None:
 		module = importlib.import_module(name)
 	except ImportError:
 		return None
+	return (module.__version__)
 	return getattr(module, "__version__", "unknown")
 
 

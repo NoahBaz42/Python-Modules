@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ============= Class Plant and method show =====================
+# ============= Class Plant and methods ==========================
 
 class Plant:
     def __init__(self, plant_name: str, plant_height: float, plant_age: int):
@@ -19,7 +19,7 @@ class Plant:
     def age(self) -> None:
         self.plant_age += 1
 
-# ============= Garden Growth function ============================
+# ============= ft_plant_factory function ========================
 
 
 def ft_plant_growth() -> None:
