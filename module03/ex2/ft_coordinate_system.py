@@ -2,9 +2,7 @@
 import math
 
 
-def get_player_pos() -> tuple:
-
-    print("Get a first set of coordinates")
+def get_player_pos() -> tuple[float, float, float]:
     while True:
         try:
             x, y, z = input("Enter new coordinates as floats"
@@ -32,7 +30,8 @@ def ft_coordinate_system() -> None:
     print("=== Game Coordinate System ===")
 
     print()
-    coords: tuple = get_player_pos()
+    print("Get a first set of coordinates")
+    coords: tuple[float, float, float] = get_player_pos()
     x1, y1, z1 = coords
     print(f"Got a first tuple: ({x1}, {y1}, {z1})")
     print(f"It includes: X={x1}, Y={y1}, Z={z1}")
@@ -42,7 +41,7 @@ def ft_coordinate_system() -> None:
 
     print()
     print("Get a second set of coordinates")
-    coords2: tuple = get_player_pos()
+    coords2: tuple[float, float, float] = get_player_pos()
     x2, y2, z2 = coords2
 
     distance: float = math.sqrt((x1-x2)**2 + (y1-y2)**2 + (z1-z2)**2)

@@ -10,7 +10,6 @@ achievements: list[str] = [
         'Boss Slayer',
         'Strategist',
         'Unstoppable',
-        'Collector Supreme',
         'Sharp Mind',
         'Speed Runner',
         'Survivor',
@@ -27,7 +26,7 @@ class Gamers():
 
 def gen_player_achievements() -> set[str]:
     value: int = random.randint(1, len(achievements))
-    final: set = set(random.sample(achievements, value))
+    final: set[str] = set(random.sample(achievements, value))
     return final
 
 
@@ -43,32 +42,28 @@ def ft_achievement_tracker() -> None:
         print(f"Player {gamer.name}: {gamer.achievements}")
 
     print()
-    distinct: set = set()
+    distinct: set[str] = set()
     for gamers in players:
         distinct = distinct.union(gamers.achievements)
 
     print(f"All distinct achievements: {distinct}")
     print()
 
-    common: set[str] = set(achievements)
-
-    for i in range(1, len(names)):
-        common = set.intersection(players[i].achievements, common)
+    common: set[str] = set.intersection(*[g.achievements for g in players])
 
     print(f"Common achievements: {common}")
     print()
 
     for gamer in players:
+        others = [p for p in players if p is not gamer]
         unique: set[str] = set(gamer.achievements)
-        for i in range(1, len(players)):
-            if players is gamer:
-                continue
-            unique = set.difference(unique, players[i].achievements)
+        for other in others:
+            unique = unique.difference(other.achievements)
         print(f"Only {gamer.name} has: {unique}")
     print()
 
     for gamers in players:
-        print(f"{gamers.name} is missing: ", end=" ")
+        print(f"{gamers.name} is missing: ", end="")
         print(f"{set(achievements).difference(gamers.achievements)}")
 
 

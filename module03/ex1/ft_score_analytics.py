@@ -10,7 +10,7 @@ def ft_score_analytics() -> None:
         try:
             if int(args) < 0:
                 raise ValueError()
-            scores += [(int(args))]
+            scores.append(int(args))
         except ValueError:
             print(f"Invalid parameter: '{args}'")
     if not len(scores):
@@ -21,7 +21,7 @@ def ft_score_analytics() -> None:
     print("Scores processed:", scores)
     print("Total players:", len(scores))
     print("Total score:", sum(scores))
-    print(f"Average score: {round(sum(scores) / len(scores), 1)}")
+    print(f"Average score: {sum(scores) / len(scores):.1f}")
     print("High score:", max(scores))
     print("Low score:", min(scores))
     print("Score range:", max(scores) - min(scores))

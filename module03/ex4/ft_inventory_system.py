@@ -17,10 +17,10 @@ def parsing() -> dict[str, int]:
         item_nbr_str = items[1]
         try:
             item_amount = int(item_nbr_str)
-            if item_amount < 0:
+            if item_amount <= 0:
                 raise ValueError("Quantity must be positive")
             elif item_name in inventory:
-                print(f"Reduntant item '{item_name}' - discarting")
+                print(f"Redundant item '{item_name}' - discarding")
             else:
                 inventory[item_name] = item_amount
         except ValueError as error:
