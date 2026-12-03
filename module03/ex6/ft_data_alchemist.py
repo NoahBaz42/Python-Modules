@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import random
 
 
@@ -24,8 +25,7 @@ high_scores: dict[str, int] = {name: score
 
 
 def ft_data_alchemist() -> None:
-    print("=== Game Data Alchemist ===")
-    print()
+    print("=== Game Data Alchemist ===\n")
 
     print(f"Inicial list of players: {names}")
     print(f"New list with all names capitalized: {new_cap}")

@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import sys
 
 
@@ -7,8 +8,6 @@ def parsing() -> dict[str, int]:
 
     for args in sys.argv[1:]:
         items = args.split(':')
-
-        """need to print the items without the []"""
 
         if len(items) != 2:
             print(f"Error - invalid parameter '{items[0]}'")
@@ -40,8 +39,7 @@ def ft_inventory_system() -> None:
 
     print(f"Got inventory: {inventory}")
 
-    print(f"Item list: {list(inventory.keys())}")
-    print()
+    print(f"Item list: {list(inventory.keys())}\n")
 
     total_amount = sum(inventory.values())
     print(f"Total quantity of the {len(inventory)} items: {total_amount}")
@@ -53,7 +51,7 @@ def ft_inventory_system() -> None:
 
         most_item = None
         least_item = None
-        most_amount = -1
+        most_amount = float('-inf')
         least_amount = float('inf')
 
         for item in inventory:

@@ -4,19 +4,17 @@ import sys
 
 def ft_command_quest() -> None:
     print("=== Command Quest ===")
+    print(f"Program name:{sys.argv[0]}")
 
-    print("Program name:", sys.argv[0])
-    size = len(sys.argv[1:])
-    if not size:
+    if not len(sys.argv[1:]):
         print("No arguments provided!")
     else:
-        print(f"Arguments recieved: {size}")
+        print("Arguments recieved: ", len(sys.argv[1:]))
         i: int = 1
-        while i <= size:
+        while i <= len(sys.argv[1:]):
             print(f"Argument {i}:", sys.argv[i])
             i += 1
-    print(f"Total arguments: {len(sys.argv)}")
-    print()
+    print(f"Total arguments: {len(sys.argv)}\n")
 
 
 if __name__ == "__main__":

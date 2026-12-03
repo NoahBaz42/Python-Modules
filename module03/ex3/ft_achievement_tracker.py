@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import random
 
 achievements: list[str] = [
@@ -31,8 +32,7 @@ def gen_player_achievements() -> set[str]:
 
 
 def ft_achievement_tracker() -> None:
-    print("=== Achievement Tracker System ===")
-    print()
+    print("=== Achievement Tracker System ===\n")
 
     players: list[Gamers] = []
     names: list[str] = ['Alice', 'Bob', 'Charlie', 'Dylan']
