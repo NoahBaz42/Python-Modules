@@ -31,38 +31,29 @@ def water_exceptions(tank_water: int) -> None:
 
 def ft_custom_errors() -> None:
 
-    print("=== Custom Garden Errors Demo ===")
+    print("=== Custom Garden Errors Demo ===\n")
+    wrong_tests: list[tuple] = [
+        (tomato_exceptions, 15, "PlantError"),
+        (water_exceptions, 3, "WaterError"),
+    ]
 
-    print()
-    print("Testing PlantError...")
+    for function, value, type in wrong_tests:
+        print(f"Testing {type}...")
+        try:
+            function(value)
+        except WaterError as error:
+            print(f"Caught WaterError: {error}\n")
+        except PlantError as error:
+            print(f"Caught PLantError: {error}\n")
 
-    try:
-        tomato_exceptions(15)
-    except PlantError as error:
-        print(f"Caught PLantError: {error}")
-
-    print()
-    print("Testing WaterError...")
-
-    try:
-        water_exceptions(2)
-    except WaterError as error:
-        print(f"Caught WaterError: {error}")
-
-    print()
     print("Testing catching all garden errors...")
+    for function, value, type in wrong_tests:
+        try:
+            function(value)
+        except GardenError as error:
+            print(f"Caught GardenError: {error}")
 
-    try:
-        tomato_exceptions(50)
-    except GardenError as error:
-        print(f"Caught GardenError: {error}")
-    try:
-        water_exceptions(1)
-    except GardenError as error:
-        print(f"Caught GardenError: {error}")
-
-    print()
-    print("All custom error types work correctly!")
+    print("\nAll custom error types work correctly!")
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ class Plant:
             self.log_age: int = 0
             self.log_show: int = 0
 
-    def __init__(self, name: str, height: float, age: int):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
         self._height: float = 0
         self._age: int = 0
@@ -85,7 +85,7 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(self, name: str, height: float, age: int, color: str):
+    def __init__(self, name: str, height: float, age: int, color: str) -> None:
         super().__init__(name, height, age)
         self.color = color
         self.blooming: bool = False
@@ -117,7 +117,13 @@ class Tree(Plant):
         super().display()
         print(f"{self.status.log_shade} shade")
 
-    def __init__(self, name: str, height: int, age: int, trunk_diameter: int):
+    def __init__(
+        self,
+        name: str,
+        height: int,
+        age: int,
+        trunk_diameter: int
+    ) -> None:
         super().__init__(name, height, age)
         self.trunk_diameter = trunk_diameter
         self.status = self.Status()
@@ -135,7 +141,13 @@ class Tree(Plant):
 
 
 class Vegetable(Plant):
-    def __init__(self, name: str, height: int, age: int, harvest_season: str):
+    def __init__(
+        self,
+        name: str,
+        height: int,
+        age: int,
+        harvest_season: str
+    ) -> None:
         super().__init__(name, height, age)
         print("=== Vegetable")
         self.harvest_season = harvest_season
@@ -158,7 +170,7 @@ class Vegetable(Plant):
 class Seed(Flower):
 
     def __init__(self, name: str, height: float, age: int,
-                 color: str, seeds: int = 0):
+                 color: str, seeds: int = 0) -> None:
         super().__init__(name, height, age, color)
         self.seeds = seeds
 

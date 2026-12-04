@@ -2,7 +2,12 @@
 # ============= Class Plant and methods ===========================
 
 class Plant:
-    def __init__(self, plant_name: str, plant_height: float, plant_age: int):
+    def __init__(
+        self,
+        plant_name: str,
+        plant_height: float,
+        plant_age: int
+    ) -> None:
         self.plant_name = plant_name
         self.plant_height = plant_height
         self.plant_age = plant_age
@@ -11,7 +16,7 @@ class Plant:
         self.plant_height = round(self.plant_height, 1)
         print(
             f"{self.plant_name.capitalize()}: "
-            f"{self.plant_height}cm, {self.plant_age} days old")
+            f"{self.plant_height:.1f}cm, {self.plant_age} days old")
 
     def grow(self) -> None:
         self.plant_height += 0.8
@@ -24,9 +29,9 @@ class Plant:
 
 def ft_plant_growth() -> None:
     rose = Plant("Rose", 25, 30)
+    rose.show()
 
     growth = round(rose.plant_height, 1)
-    rose.show()
     for x in range(1, 8):
         rose.grow()
         rose.age()

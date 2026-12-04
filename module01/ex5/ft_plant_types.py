@@ -2,7 +2,7 @@
 # ============= Class Plant and method show =====================
 
 class Plant:
-    def __init__(self, name: str, height: float, age: int):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
         self._height = height
         self._age = age
@@ -60,7 +60,7 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(self, name: str, height: float, age: int, color: str):
+    def __init__(self, name: str, height: float, age: int, color: str) -> None:
         super().__init__(name, height, age)
         print("=== Flower")
         self.color = color
@@ -81,7 +81,7 @@ class Flower(Plant):
 
 class Tree(Plant):
     def __init__(self, name: str, height: float,
-                 age: int, trunk_diameter: int):
+                 age: int, trunk_diameter: int) -> None:
         super().__init__(name, height, age)
         print("=== Tree")
         self.trunk_diameter = trunk_diameter
@@ -99,7 +99,7 @@ class Tree(Plant):
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float,
-                 age: int, harvest_season: str):
+                 age: int, harvest_season: str) -> None:
         super().__init__(name, height, age)
         print("=== Vegetable")
         self.harvest_season = harvest_season

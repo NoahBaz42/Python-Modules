@@ -12,13 +12,13 @@ class PlantError(GardenError):
 
 
 def water_plant(plant_name: str) -> None:
-    if plant_name[0].isupper():
+    if plant_name.capitalize() == plant_name:
         print(f"Watering {plant_name}: [OK]")
     else:
         raise PlantError(f"Invalid plant name to water: '{plant_name}'")
 
 
-def test_watering_system(plants) -> None:
+def test_watering_system(plants: list[str]) -> None:
 
     print("Opening watering system")
 
@@ -33,17 +33,15 @@ def test_watering_system(plants) -> None:
 
 
 if __name__ == "__main__":
-    print("=== Garden Watering System ===")
-
-    print()
+    print("=== Garden Watering System ===\n")
     print("Testing valid plants...")
     plants = ["Tomato", "Lettuce", "Carrots"]
     test_watering_system(plants)
-
     print()
+
     print("Testing invalid plants...")
     plants = ["Tomato", "lettuce", "Carrots"]
     test_watering_system(plants)
-
     print()
+
     print("Cleanup always happens, even with errors!")

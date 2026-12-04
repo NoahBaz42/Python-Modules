@@ -30,8 +30,7 @@ def test_error_types() -> None:
         except TypeError as error:
             print(f"Caught TypeError: {error}")
 
-    print("Operation completed successfully")
-    print()
+    print("Operation completed successfully\n")
     print("All error types tested successfully!")
 
 

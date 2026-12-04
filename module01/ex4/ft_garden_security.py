@@ -2,7 +2,7 @@
 # ============= Class Plant and methods =======================
 
 class Plant:
-    def __init__(self, name: str, height: float, age: int):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
         self._height = height
         self._age = age
@@ -18,7 +18,7 @@ class Plant:
         print(
             f"{plant_state}"
             f"{self.name.capitalize()}: "
-            f"{self._height:.1f}cm, {self.age} days old")
+            f"{self._height:.1f}cm, {self._age} days old")
 
     def grow(self) -> None:
         self._height += 0.8
@@ -38,7 +38,7 @@ class Plant:
             if self.is_innit:
                 print("Height update rejected")
         else:
-            self.height = height
+            self._height = height
             if self.is_innit:
                 print(f"Height updated: {height}cm")
 
@@ -50,7 +50,7 @@ class Plant:
         else:
             self._age = age
             if self.is_innit:
-                print(f"Age updated: {age}days")
+                print(f"Age updated: {age} days")
 
 
 # ========= function to set attributes to Plant ==================
