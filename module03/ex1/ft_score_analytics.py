@@ -8,8 +8,6 @@ def ft_score_analytics() -> None:
     scores: list[int] = []
     for args in sys.argv[1::]:
         try:
-            if int(args) < 0:
-                raise ValueError()
             scores.append(int(args))
         except ValueError:
             print(f"Invalid parameter: '{args}'")

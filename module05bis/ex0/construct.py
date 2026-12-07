@@ -3,6 +3,7 @@ import sys
 import site
 import importlib
 
+
 def in_matrix() -> bool:
     if sys.prefix != sys.base_prefix:
         return True
@@ -12,14 +13,14 @@ def in_matrix() -> bool:
 
 def in_or_out() -> str:
     if sys.prefix != sys.base_prefix:
-        return(os.path.basename(sys.prefix))
+        return (os.path.basename(sys.prefix))
     else:
-        return("None detected")
+        return ("None detected")
 
 
 def construct() -> None:
     print()
-    print("LABORATORY STATUS:", end= " ")
+    print("LABORATORY STATUS:", end="")
     if in_matrix():
         print("The laboratory is sealed")
     else:

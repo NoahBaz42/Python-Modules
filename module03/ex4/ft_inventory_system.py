@@ -15,6 +15,9 @@ def parsing() -> dict[str, int]:
 
         item_name = items[0]
         item_nbr_str = items[1]
+        if not item_name:
+            print(f"Error - invalid parameter '{args}'")
+            continue
         try:
             item_amount = int(item_nbr_str)
             if item_amount <= 0:

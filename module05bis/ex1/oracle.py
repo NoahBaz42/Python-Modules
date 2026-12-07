@@ -2,7 +2,6 @@ import sys
 import os
 import dotenv
 
- 
 
 def env_ignore() -> bool:
     gitignore = os.path.join(os.path.dirname(__file__), ".gitignore")

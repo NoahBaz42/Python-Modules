@@ -16,7 +16,7 @@ def consume_event(
         events: list[tuple[str, str]]) -> typing.Generator[tuple[str, str],
                                                            None, None]:
 
-    for i in range(0, 10):
+    while events:
         remove: tuple[str, str] = random.choice(events)
         events.remove(remove)
         yield remove
@@ -35,7 +35,8 @@ def ft_data_stream() -> None:
         event_list.append(next(events))
 
     print(f"Built list of 10 events: {event_list}")
-    for event in consume_event(event_list):
+    consume_ev = consume_event(event_list)
+    for event in consume_ev:
         print(f"Got event from list: {event}")
         print(f"Remains in list: {event_list}")
 
