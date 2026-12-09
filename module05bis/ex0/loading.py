@@ -10,12 +10,11 @@ REAGENTS = {
 }
 
 
-def load_reagent(name: str) -> None:
+def load_reagent(name: str) -> str | None:
     try:
         module = importlib.import_module(name)
     except ImportError:
         return None
-    return (module.__version__)
     return getattr(module, "__version__", "unknown")
 
 
@@ -44,7 +43,7 @@ def main():
         print("poetry: poetry install && poetry run python ex0/loading.py")
         print()
     else:
-        print("All reagents present and acconted for.")
+        print("All reagents present and accounted for.")
 
 
 if __name__ == "__main__":

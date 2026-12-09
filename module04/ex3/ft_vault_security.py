@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 def secure_archive(
     path: str,
-    content: str = "content written to file",
+    content: str = "",
     action: str = "r"
 ) -> tuple[bool, str]:
     try:
@@ -50,4 +50,4 @@ if __name__ == "__main__":
     print(secure_archive("ohmygod.txt", "lerolero", "r"))
     print()
     print("Using 'secure_archive' to write previous content to a new file:")
-    print(secure_archive("ohmygod.txt", "w"))
+    print(secure_archive("ohmygod.txt", "lerolero" "w"))

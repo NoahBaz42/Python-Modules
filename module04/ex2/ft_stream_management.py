@@ -12,7 +12,7 @@ def ft_file_reader() -> str | None:
         print(f"---\n\n{text}\n---")
         return text
     except (OSError, UnicodeError) as e:
-        print(f"Error opening file '{sys.argv[1]}': {e}\n")
+        print(f"Error opening file '{sys.argv[1]}': {e}\n", file=sys.stderr)
         return None
     finally:
         if doc is not None:
@@ -33,11 +33,7 @@ def ft_file_writer(content: str) -> None:
     print("---")
 
     new_file: typing.IO | None = None
-    print("Enter a new file name (or empty): ", end="", flush=False)
-    # what is a buffer?
-    # what is buffer flushing?
-    # how does print's buffer work?
-    # why flush before readline?
+    print("Enter a new file name (or empty): ", end="", flush=True)
     try:
         new_name: str = sys.stdin.readline()
         if new_name:

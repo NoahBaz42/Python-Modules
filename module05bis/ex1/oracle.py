@@ -1,6 +1,6 @@
 import sys
 import os
-import dotenv
+from dotenv import load_dotenv
 
 
 def env_ignore() -> bool:
