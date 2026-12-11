@@ -11,7 +11,7 @@ def secure_archive(
         elif action == "w":
             with open(path, action) as file:
                 file.write(content)
-                return (True, "'Content successfully written to file'")
+                return (True, content)
         else:
             return (False, "Invalid operation!")
     except Exception as error:
@@ -44,10 +44,10 @@ if __name__ == "__main__":
     print(secure_archive("not/existing/file", "lerolero", "r"))
     print()
     print("Using 'secure_archive' to read from an inaccessible file:")
-    print(secure_archive("/etc/master.passwd", "lerolero", "r"))
+    print(secure_archive("shereh.txt", "lerolero", "r"))
     print()
     print("Using 'secure_archive' to read from a regular file:")
-    print(secure_archive("ohmygod.txt", "lerolero", "r"))
+    print(secure_archive("sh.txt", "r"))
     print()
     print("Using 'secure_archive' to write previous content to a new file:")
-    print(secure_archive("ohmygod.txt", "lerolero" "w"))
+    print(secure_archive("h.txt", "Content successfully written to file", "w"))

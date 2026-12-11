@@ -36,6 +36,7 @@ def ft_file_writer(content: str) -> None:
     print("Enter a new file name (or empty): ", end="", flush=True)
     try:
         new_name: str = sys.stdin.readline()
+        new_name = new_name.strip()
         if new_name:
             new_file = open(new_name, "w")
             print(f"Saving data to '{new_name}'")
