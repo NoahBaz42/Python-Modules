@@ -27,7 +27,7 @@ class AlienContact(BaseModel):
     message_received: str | None = Field(max_length=500, default=None)
 
     @model_validator(mode='after')
-    def Alien_validator(self):
+    def validator(self) -> "AlienContact":
         if not self.contact_id.startswith("AC"):
             raise ValueError(
                 "Contact ID must start with \"AC\" (Alien Contact)")
@@ -88,7 +88,6 @@ def main() -> None:
             message_received="Greetings from Zeta Reticuli",
             is_verified=True
         )
-        
     except ValidationError as e:
         print(e.errors()[0]["msg"].removeprefix("Value error, "))
 

@@ -37,26 +37,20 @@ class SpaceMission(BaseModel):
     launch_date: datetime
 
     @model_validator(mode='after')
-    def validator(self):
+    def validator(self) -> "SpaceMission":
         if not self.mission_id.startswith('M'):
             raise ValueError("Mission ID must start with \"M\"")
-        for member in self.crew:
-            if member.rank == Rank.COMMANDER or member.rank == Rank.CAPTAIN:
-                return self
-        else:
+        if not any(m.rank in (Rank.COMMANDER, Rank.CAPTAIN)
+                   for m in self.crew):
             raise ValueError("Must have at least one Commander or Captain")
-        if self.duration_days <= 365:
-            return self
-        half_crew = len(self.crew) / 2
-        experienced_crew = 0
-        for member in self.crew:
-            if member.years_experience >= 5:
-                experienced_crew += 1
-        if experienced_crew < half_crew:
-            raise ValueError("Long missions (> 365 days) "
-                             "need 50% experienced crew (5+ years)")
-        else:
-            return self
+        if self.duration_days > 365:
+            experienced = 0
+            for member in self.crew:
+                if member.years_experience >= 5:
+                    experienced += 1
+            if experienced < len(self.crew) / 2:
+                raise ValueError("Long missions require at least 50% "
+                                 "experienced crew")
         for member in self.crew:
             if not member.is_active:
                 raise ValueError(f"Crew member {member.name} "
