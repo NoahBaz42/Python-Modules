@@ -8,7 +8,7 @@ from pydantic import (  # type: ignore
     ValidationError)
 
 
-class ContactType(Enum):
+class ContactType(str, Enum):
     RADIO = "radio"
     VISUAL = "visual"
     PHYSICAL = "physical"

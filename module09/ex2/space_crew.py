@@ -8,7 +8,7 @@ from pydantic import (  # type: ignore
     ValidationError)
 
 
-class Rank(Enum):
+class Rank(str, Enum):
     COMMANDER = "commander"
     CAPTAIN = "captain"
     LIEUTENANT = "lieutenant"
