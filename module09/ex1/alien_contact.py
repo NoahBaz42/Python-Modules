@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from enum import Enum
+from typing import Optional
 from datetime import datetime
 from pydantic import (  # type: ignore
     BaseModel,
@@ -24,7 +25,7 @@ class AlienContact(BaseModel):
     is_verified: bool = False
     contact_type: ContactType
     timestamp: datetime
-    message_received: str | None = Field(max_length=500, default=None)
+    message_received: Optional[str] = Field(max_length=500, default=None)
 
     @model_validator(mode='after')
     def validator(self) -> "AlienContact":
