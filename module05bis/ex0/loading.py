@@ -1,7 +1,4 @@
 import importlib
-import sys
-import os
-import site
 
 
 REAGENTS = {
@@ -32,14 +29,16 @@ def main():
             print(f"[OK] {name} ({version}) - {purpose} ready")
     print()
     print("pip vs Poetry:")
-    print("requirements.txt declares what to install; pip resolves it at install time.")
-    print("pyproject.toml declares the same constraints, and Poetry pins the resolved")
+    print("requirements.txt declares what to install;"
+          " pip resolves it at install time.")
+    print("pyproject.toml declares the same constraints,"
+          " and Poetry pins the resolved")
     print("versions in poetry.lock so every install is identical.")
     print()
     if missing:
         print(f"Missing reagents: {', '.join(missing)}")
         print("")
-        print("pip: pip install -r ex0/requirements.txt")
+        print("pip: pip install -r requirements.txt")
         print("poetry: poetry install && poetry run python ex0/loading.py")
         print()
     else:

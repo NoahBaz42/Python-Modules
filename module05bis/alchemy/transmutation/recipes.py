@@ -1,5 +1,5 @@
-from elements import create_fire      
-from ..elements import create_air
+from elements import create_fire
+from ..elements import create_air  # 2 dots, 2 folders back
 from ..potions import strength_potion
 
 

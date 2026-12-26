@@ -1,7 +1,6 @@
 import os
 import sys
 import site
-import importlib
 
 
 def in_matrix() -> bool:
@@ -48,6 +47,7 @@ def construct() -> None:
         print("lab_env\\Scripts\\activate # On Windows")
         print()
         print("Then run this program again.")
+
 
 if __name__ == "__main__":
     construct()
